@@ -67,8 +67,8 @@ from django.db.models.functions import Replace
 from django.db.models import Value
 
 from banner.models import Banner
-from event.models import *
-from participant.models import Participant
+from tebu.models import *
+
 # from team.models import *
 # from team.forms import *
 

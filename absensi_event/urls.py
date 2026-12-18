@@ -17,20 +17,20 @@ from news import ajaxs as news_ajaxs
 from portfolio import ajaxs as prf_ajaxs
 from gallery import ajaxs as gal_ajaxs
 from banner import ajaxs as banner_ajaxs
-from event import ajaxs as even_ajaxs
+from tebu import ajaxs as even_ajaxs
 
 
 
-from views import (auth_views, fe_views, news_views, banner_views, portfolio_views, gallery_views, profile_views, team_views, mobile_views, complaint_views, finance_views as finn,information_views as info,event_views as even)
+from views import (auth_views, fe_views, news_views, banner_views, portfolio_views, gallery_views, profile_views, team_views, mobile_views, complaint_views, finance_views as finn,information_views as info,tebu_views as even)
 
 
 from views.mobile import mobile_auth_views as mobile_auth, mobile_event_views as mobile_event
 
 from authentication import ajaxs as auth_ajaxs
-from finance import ajaxs as fin_ajaxs, prints as fin_prints
+from testingcnn import ajaxs as fin_ajaxs, prints as fin_prints
 from information import ajaxs as info_ajaxs
 from participant import ajaxs as participant_ajaxs
-from event import ajaxs as event_ajaxs
+from tebu import ajaxs as event_ajaxs
 
 urlpatterns = [
     path('error_400/', auth_views.handler400, name='error_400'),

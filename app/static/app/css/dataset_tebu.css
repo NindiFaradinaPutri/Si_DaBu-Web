@@ -1,0 +1,110 @@
+/* =========================================================
+   Manajemen Dataset TebuScan AI
+   (gaya dasar sidebar/topbar/card ada di dashboard_tebu.css)
+========================================================= */
+
+.btn-tebu-primary {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+    color: #ffffff;
+    font-size: 14px;
+}
+.btn-tebu-primary:hover,
+.btn-tebu-primary:focus {
+    background-color: #1f6c25;
+    border-color: #1f6c25;
+    color: #ffffff;
+}
+
+.btn-tebu-outline {
+    background-color: #ffffff;
+    border: 1px solid #1b5e20;
+    color: #1b5e20;
+    font-size: 14px;
+}
+.btn-tebu-outline:hover,
+.btn-tebu-outline:focus {
+    background-color: rgba(27, 94, 32, 0.08);
+    border-color: #1b5e20;
+    color: #1b5e20;
+}
+
+.zip-contoh {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: .75rem;
+}
+.zip-contoh pre {
+    font-size: 12px;
+    color: #0f172a;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.btn-tebu-delete {
+    background-color: #ffffff;
+    border: 1px solid #ef4444;
+    color: #0f172a;
+    font-size: 14px;
+}
+.btn-tebu-delete:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+    color: #0f172a;
+}
+.btn-tebu-delete:disabled {
+    background-color: #ffffff;
+    border-color: #ef4444;
+    color: #0f172a;
+    opacity: .45;
+}
+
+.filter-pill {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 0;
+    font-size: 12px;
+    font-weight: 500;
+}
+.filter-pill:hover {
+    color: #0f172a;
+    background-color: #e2e8f0;
+}
+.filter-pill.active {
+    background-color: #1b5e20;
+    color: #ffffff;
+}
+
+.dataset-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.dataset-card.selected {
+    border: 2px solid #1b5e20;
+}
+
+.dataset-thumb {
+    aspect-ratio: 4 / 3;
+    background-color: #f1f5f9;
+    overflow: hidden;
+}
+.dataset-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dataset-badge {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.form-check-input:checked {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+}

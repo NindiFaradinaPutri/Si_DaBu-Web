@@ -1,0 +1,10 @@
+{# Badge hasil klasifikasi. Parameter: r (riwayat dengan atribut gaya) #}
+{% if r.gaya == 'error' %}
+    <span class="badge-karat"><span class="rounded-circle" style="width: 8px; height: 8px; background-color: var(--tebu-error);"></span>{{ r.nama_hasil }}</span>
+{% elif r.gaya == 'primary' %}
+    <span class="badge-mosaik">{{ r.nama_hasil }}</span>
+{% elif r.gaya == 'success' %}
+    <span class="badge-sehat">{{ r.nama_hasil }}</span>
+{% else %}
+    <span class="badge-ragu">{{ r.nama_hasil }}</span>
+{% endif %}

@@ -1,0 +1,31 @@
+<section class="card-tebu p-3 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-3">
+
+    <!-- Pencarian (Enter untuk mencari) -->
+    <form id="formCari" method="get" action="{% url 'riwayat_list' %}" class="position-relative flex-grow-1" style="max-width: 448px;">
+        <i class="bi bi-search search-icon-tebu"></i>
+        <input type="search" name="q" value="{{ q }}" maxlength="100"
+               placeholder="Cari kode, lokasi, atau penyakit..." aria-label="Cari riwayat"
+               class="form-control form-control-tebu ps-5 py-2">
+    </form>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        {# select ikut form pencarian lewat atribut form="formCari" dan otomatis dikirim saat diganti #}
+        <select id="filterPenyakit" name="penyakit" form="formCari" class="form-select form-select-tebu py-2" style="width: auto;" aria-label="Filter penyakit">
+            <option value="">Semua Penyakit</option>
+            {% for p in filter_penyakit %}
+                <option value="{{ p.pk }}" {% if penyakit_aktif == p.pk|stringformat:'s' %}selected{% endif %}>{{ p.nama_penyakit }}</option>
+            {% endfor %}
+            <option value="tidak-yakin" {% if penyakit_aktif == 'tidak-yakin' %}selected{% endif %}>Tidak yakin</option>
+        </select>
+
+        {% if q or penyakit_aktif %}
+        <a href="{% url 'riwayat_list' %}" class="btn btn-light btn-sm py-2 px-3" style="font-size: 0.875rem;">Reset</a>
+        {% endif %}
+
+        <button type="button" id="tombolHapus" class="btn-tebu-delete" data-bs-toggle="modal" data-bs-target="#modalHapusRiwayat" disabled>
+            <i class="bi bi-trash" style="color: var(--tebu-error);"></i>
+            <span>Hapus<span id="jumlahDipilih" class="ms-1"></span></span>
+        </button>
+    </div>
+
+</section>

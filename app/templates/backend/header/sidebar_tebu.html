@@ -1,0 +1,49 @@
+<!-- Sidebar SiDabu. Sesuaikan href / data-path dengan urls.py proyek -->
+<aside class="tebu-sidebar" id="tebuSidebar">
+
+    <div class="d-flex flex-column gap-4">
+
+        <!-- Brand -->
+        <a href="/admin/profile/" class="brand-link d-flex align-items-center gap-2 px-2 pt-1 text-decoration-none">
+            <img src="/media/logo/logo-full.png" alt="Logo SiDabu" class="brand-logo" width="40" height="40">
+            <div class="d-flex flex-column">
+                <span class="fw-semibold fs-5 text-tebu-primary lh-sm">SiDabu</span>
+                <span class="text-tebu-secondary" style="font-size: 12px; font-weight: 500;">Panel Admin</span>
+            </div>
+        </a>
+
+        <!-- Menu -->
+        <div class="d-flex flex-column gap-1">
+            <div class="px-2 pb-1 text-tebu-secondary text-uppercase" style="font-size: 12px; font-weight: 500; letter-spacing: 0.05em;">Menu Utama</div>
+            <nav class="d-flex flex-column gap-1">
+                <a href="/admin/profile/" data-path="/admin/profile/" class="nav-link-tebu">
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/admin/dataset/" data-path="/admin/dataset/" class="nav-link-tebu">
+                    <i class="bi bi-images"></i>
+                    <span>Manajemen Dataset</span>
+                </a>
+                <a href="/admin/pengendalian/" data-path="/admin/pengendalian/" class="nav-link-tebu">
+                    <i class="bi bi-heart-pulse"></i>
+                    <span>Manajemen Pengendalian</span>
+                </a>
+                <a href="/admin/riwayat/" data-path="/admin/riwayat/" class="nav-link-tebu">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Riwayat Klasifikasi</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="pt-3 border-top">
+        <a href="/logout/" class="nav-link-logout">
+            <i class="bi bi-box-arrow-right text-tebu-error"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+</aside>
+
+<div class="tebu-sidebar-backdrop" id="tebuSidebarBackdrop"></div>

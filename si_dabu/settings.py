@@ -37,7 +37,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR,'app','static','media')
 # See https://docs.djangoproject.com/en/2.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('ABSENSI_EVENT_SECRET_KEY'),
+SECRET_KEY = os.environ.get('SIDABU_EVENT_SECRET_KEY'),
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -67,16 +67,17 @@ INSTALLED_APPS = [
     'banner',
     'authentication',
     # 'complaint',
-    'event',
+    'tebu',
+    'app_cn',
     # 'finance',
     'form',
     'gallery',
     # 'information',
-    # 'news',
+    'testingcnn',
     'portfolio',
     'profile',
     # 'team',
-    'participant.apps.ParticipantConfig',
+    # 'participant.apps.ParticipantConfig',
 
     'django_tables2',
     'django_filters',
@@ -103,6 +104,7 @@ SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 SESSION_COOKIE_AGE = 604800
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SECURE = False
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
 ROOT_URLCONF = 'si_dabu.urls'
 
@@ -135,17 +137,17 @@ WSGI_APPLICATION = 'si_dabu.wsgi.application'
 
 #reCAPTCHA
 SILENCED_SYSTEM_CHECKS = ['captcha.recaptcha_test_key_error']
-# RECAPTCHA_PUBLIC_KEY = os.environ.get('ABSENSI_EVENT_RECHA_PBC_KEY')
-# RECAPTCHA_PRIVATE_KEY = os.environ.get('ABSENSI_EVENT_RECHA_PVT_KEY')
+# RECAPTCHA_PUBLIC_KEY = os.environ.get('SIDABU_EVENT_RECHA_PBC_KEY')
+# RECAPTCHA_PRIVATE_KEY = os.environ.get('SIDABU_EVENT_RECHA_PVT_KEY')
 
 # Database
 # https://docs.djangoproject.com/en/2.1/ref/settings/#databases
 DATABASES = {
     'default': {
-        'ENGINE': os.environ.get('ABSENSI_EVENT_PGSQL_DB_ENGINEE'),
-        'NAME': os.environ.get('ABSENSI_EVENT_PGSQL_DB'),
-        'USER': os.environ.get('ABSENSI_EVENT_PGSQL_DB_USER'),
-        'PASSWORD': os.environ.get('ABSENSI_EVENT_PGSQL_DB_PASS'),
+        'ENGINE': os.environ.get('SIDABU_EVENT_PGSQL_DB_ENGINEE'),
+        'NAME': os.environ.get('SIDABU_EVENT_PGSQL_DB'),
+        'USER': os.environ.get('SIDABU_EVENT_PGSQL_DB_USER'),
+        'PASSWORD': os.environ.get('SIDABU_EVENT_PGSQL_DB_PASS'),
         'HOST': '127.0.0.1',
         'PORT':'5432',
     }
@@ -229,15 +231,15 @@ CSRF_USE_SESSIONS = True
 CSRF_FAILURE_VIEW = 'views.fe_views.csrf_failure'
 
 #KEY FOR GOOGLE MAPS
-RSAD_GOOGLE_MAP_KEY = os.environ.get('ABSENSI_EVENT_GOOGLE_MAP_KEY')
+RSAD_GOOGLE_MAP_KEY = os.environ.get('SIDABU_EVENT_GOOGLE_MAP_KEY')
 
 #EMAIL CONF
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = os.environ.get('ABSENSI_EVENT_EMAIL_ID') 
-EMAIL_HOST_PASSWORD = os.environ.get('ABSENSI_EVENT_EMAIL_PASS') 
+EMAIL_HOST_USER = os.environ.get('SIDABU_EVENT_EMAIL_ID') 
+EMAIL_HOST_PASSWORD = os.environ.get('SIDABU_EVENT_EMAIL_PASS') 
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 

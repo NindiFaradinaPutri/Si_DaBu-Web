@@ -16,19 +16,18 @@ from django.views.generic import TemplateView
 from portfolio import ajaxs as prf_ajaxs
 from gallery import ajaxs as gal_ajaxs
 from banner import ajaxs as banner_ajaxs
-from event import ajaxs as even_ajaxs
+from tebu import ajaxs as tebu_ajaxs
 
 
 
-from views import (auth_views, fe_views, news_views, banner_views, portfolio_views, gallery_views, profile_views, team_views, mobile_views, finance_views as finn,information_views as info,event_views as even)
-
+from views import (auth_views, fe_views, news_views, banner_views, portfolio_views,  profile_views, team_views, mobile_views, tebu_views )
 
 from views.mobile import mobile_auth_views as mobile_auth, mobile_event_views as mobile_event
 
 from authentication import ajaxs as auth_ajaxs
 
-from participant import ajaxs as participant_ajaxs
-from event import ajaxs as event_ajaxs
+# from participant import ajaxs as participant_ajaxs
+from tebu import ajaxs as event_ajaxs
 
 urlpatterns = [
     path('error_400/', auth_views.handler400, name='error_400'),
@@ -49,7 +48,16 @@ urlpatterns = [
     # path(r'^reset/(?P<uidb64>[0-9A-Za-z_\-]+)/(?P<token>[0-9A-Za-z]{1,13}-[0-9A-Za-z]{1,20})/$',
     # PasswordResetConfirmView.as_view(template_name='template/registrations/password_reset_confirm.html'), name='password_reset_confirm'),
     re_path(r'^reset/done/$', PasswordResetCompleteView.as_view(template_name='template/registrations/password_reset_complete.html'), name='password_reset_complete'),
-
+    path('admin/dataset/', tebu_views.dataset_list, name='dataset_list'),
+    path('admin/dataset/upload/', tebu_views.dataset_upload, name='dataset_upload'),
+    path('admin/dataset/upload-zip/', tebu_views.dataset_upload_zip, name='dataset_upload_zip'),
+    path('admin/dataset/hapus/', tebu_views.dataset_delete, name='dataset_delete'),
+    path('admin/pengendalian/', tebu_views.pengendalian_list, name='pengendalian_list'),
+    path('admin/pengendalian/<int:pk>/edit/', tebu_views.pengendalian_edit, name='pengendalian_edit'),
+    path('admin/pengendalian/<int:pk>/hapus/', tebu_views.pengendalian_hapus, name='pengendalian_hapus'),
+    path('admin/riwayat/', tebu_views.riwayat_list, name='riwayat_list'),
+    path('admin/riwayat/hapus/', tebu_views.riwayat_hapus, name='riwayat_hapus'),
+    path('admin/riwayat/<int:pk>/', tebu_views.riwayat_detail, name='riwayat_detail'),
     #Authentication
     #Page
     path('admin/who-login/', auth_views.login, name='who_login'),
@@ -57,6 +65,7 @@ urlpatterns = [
     path('admin/activation/<uidb64>/<token>/', auth_views.activate, name='admin_activation'),
     path('admin/post/reg/', auth_views.admin_post_registration, name='admin_post_registration'),
     path('admin/password/change/', auth_views.admin_password_change, name='admin_password_change'),
+    path('admin/uji-cnn/', tebu_views.uji_cnn, name='uji_cnn'),
 
     path('admin/profile/', auth_views.admin_profile, name='admin_profile'),
     path('admin/profile/update/', auth_views.admin_profile_update, name='admin_profile_update'),
@@ -86,7 +95,7 @@ urlpatterns = [
     fe_views.event_frontend,name='event'
     ),
     # path('event/<int:id>/',fe_views.event_frontend,name='event'),
-    path('list_event/', even.list_event, name='list_event'),
+    # path('list_event/', even.list_event, name='list_event'),
     # path('event/list/', banner_views.event_list, name='event_list'),
     re_path(
     r'^event/list/(?P<id>[0-9a-zA-Z-_]+)/$',
@@ -111,35 +120,35 @@ urlpatterns = [
     # path('event/delete/<int:id>/', banner_views.event_delete, name='event_delete'),
     re_path(r'^event/update/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', banner_views.event_update, name='event_update'), 
     # path('participant/upload/', banner_views.participant_upload, name='participant_upload'),
-    re_path(
-    r'^participant/upload/(?P<id>[0-9a-zA-Z-_]+)/$',
-    even.participant_upload, name='participant_upload'
-    ),
+    # re_path(
+    # r'^participant/upload/(?P<id>[0-9a-zA-Z-_]+)/$',
+    # even.participant_upload, name='participant_upload'
+    # ),
     # path('participant/upload/<int:id>/', even.participant_upload, name='participant_upload'),
-    re_path(r'^ajax/upload_participant_bulk/$', even_ajaxs.upload_participant,name="upload_participant"),
-    re_path(r'^ajax/update_participant_status/$', participant_ajaxs.ajax_update_participant_status,name="ajax_update_participant_status"),
-    re_path(r'^ajax/download_participant_bulk/$', even_ajaxs.download_participant,name="download_participant"),
-    path('doorprize/', even.doorprize, name='doorprize'),
-    path('ajax/delete_participant_wheel/',even_ajaxs.delete_participant_wheel,name='delete_participant_wheel'),
-    path('ajax/delete_prize/',even_ajaxs.delete_prize,name='delete_prize'),
-    path("export-winner-excel/<int:event_id>/",even_ajaxs.export_winner_excel,name="export_winner_excel"),
-    re_path(r'^ajax/update_doorprize/$', even_ajaxs.update_doorprize,name="update_doorprize"),
-    re_path(r'^ajax/add_prize/$',even_ajaxs.add_prize,name="add_prize"),
-    re_path(r'^ajax/add_participant_wheel/$',even_ajaxs.add_participant_wheel,name="add_participant_wheel"),
-    path('team/add/', even.team_add, name='team_add'),
-    re_path(r'^team/update/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', even.team_update, name='team_update'),
+    # re_path(r'^ajax/upload_participant_bulk/$', even_ajaxs.upload_participant,name="upload_participant"),
+    # # re_path(r'^ajax/update_participant_status/$', participant_ajaxs.ajax_update_participant_status,name="ajax_update_participant_status"),
+    # re_path(r'^ajax/download_participant_bulk/$', even_ajaxs.download_participant,name="download_participant"),
+    # path('doorprize/', even.doorprize, name='doorprize'),
+    # path('ajax/delete_participant_wheel/',even_ajaxs.delete_participant_wheel,name='delete_participant_wheel'),
+    # path('ajax/delete_prize/',even_ajaxs.delete_prize,name='delete_prize'),
+    # path("export-winner-excel/<int:event_id>/",even_ajaxs.export_winner_excel,name="export_winner_excel"),
+    # re_path(r'^ajax/update_doorprize/$', even_ajaxs.update_doorprize,name="update_doorprize"),
+    # re_path(r'^ajax/add_prize/$',even_ajaxs.add_prize,name="add_prize"),
+    # re_path(r'^ajax/add_participant_wheel/$',even_ajaxs.add_participant_wheel,name="add_participant_wheel"),
+    # path('team/add/', even.team_add, name='team_add'),
+    # re_path(r'^team/update/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', even.team_update, name='team_update'),
     path('team/', fe_views.ourteam, name='ourteam'),
-    path(
-        'ajax/search_participant/',
-        event_ajaxs.search_participant,
-        name='search_participant'
-    ),
+    # path(
+    #     'ajax/search_participant/',
+    #     event_ajaxs.search_participant,
+    #     name='search_participant'
+    # ),
 
-    path(
-        'ajax/search_prize/',
-        event_ajaxs.search_prize,
-        name='search_prize'
-    ),
+    # path(
+    #     'ajax/search_prize/',
+    #     event_ajaxs.search_prize,
+    #     name='search_prize'
+    # ),
     path('banner/list/', banner_views.banner_list, name='banner_list'),
     path('banner/add/', banner_views.banner_add, name='banner_add'),  
     re_path(r'^banner/update/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', banner_views.banner_update, name='banner_update'),
@@ -187,14 +196,14 @@ urlpatterns = [
     re_path(r'^ajax/view_service/$', prf_ajaxs.view_service,name="view_service"),
 
    
-    path('gallery/add/', gallery_views.gallery_add, name='gallery_add'),
-    re_path(r'^gallery/update/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', gallery_views.gallery_update, name='gallery_update'),
-    re_path(r'^ajax/filter_gallery/$', gal_ajaxs.filter_gallery,name='filter_gallery'),
-    re_path(r'^ajax/view_gallery/$', gal_ajaxs.view_gallery,name="view_gallery"),
-    re_path(r'^gallery/category/(?P<category>\w+)/$', gallery_views.gallery_category, name='gallery_category'),
-    # presengo gallery
-    path('gallery/', gallery_views.presengo_gallery, name='presengo_gallery'),
-    path('admin/gallery/', gallery_views.gallery_list, name='gallery_list'),
+    # path('gallery/add/', gallery_views.gallery_add, name='gallery_add'),
+    # re_path(r'^gallery/update/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', gallery_views.gallery_update, name='gallery_update'),
+    # re_path(r'^ajax/filter_gallery/$', gal_ajaxs.filter_gallery,name='filter_gallery'),
+    # re_path(r'^ajax/view_gallery/$', gal_ajaxs.view_gallery,name="view_gallery"),
+    # re_path(r'^gallery/category/(?P<category>\w+)/$', gallery_views.gallery_category, name='gallery_category'),
+    # # presengo gallery
+    # path('gallery/', gallery_views.presengo_gallery, name='presengo_gallery'),
+    # path('admin/gallery/', gallery_views.gallery_list, name='gallery_list'),
 
     #Contact Us
     path('contact/', profile_views.contact_us, name='contact_us'),
@@ -209,7 +218,7 @@ urlpatterns = [
     
 
     #Print Bagde
-    re_path(r'^event/print-badge/(?P<id>[0-9a-zA-Z-_]+)/$', even.print_badge,name='print_bagde'),
+    # re_path(r'^event/print-badge/(?P<id>[0-9a-zA-Z-_]+)/$', even.print_badge,name='print_bagde'),
 
     #Testimony
     path('testimony/list/', portfolio_views.testimony_list, name='testimony_list'),
@@ -228,48 +237,48 @@ urlpatterns = [
 
 
     #FINANCE
-    path('coa/group/', finn.coa_group_list, name='coa_group_list'),
-    path('coa/group/add/', finn.coa_group_add, name='coa_group_add'),
-    re_path(r'^coa/group/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', finn.coa_group_update, name='coa_group_update'),
+    # path('coa/group/', finn.coa_group_list, name='coa_group_list'),
+    # path('coa/group/add/', finn.coa_group_add, name='coa_group_add'),
+    # re_path(r'^coa/group/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', finn.coa_group_update, name='coa_group_update'),
 
-    path('coa/', finn.coa_list, name='coa_list'),
-    path('coa/add/', finn.coa_add, name='coa_add'),
-    re_path(r'^coa/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', finn.coa_update, name='coa_update'),
+    # path('coa/', finn.coa_list, name='coa_list'),
+    # path('coa/add/', finn.coa_add, name='coa_add'),
+    # re_path(r'^coa/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', finn.coa_update, name='coa_update'),
 
-    path('general_ledger/', finn.show_general_ledger, name='general_ledger'),
+    # path('general_ledger/', finn.show_general_ledger, name='general_ledger'),
     
 
    
 
     #Catatan Ringkasan Mingguan
-    path('journal/week/', finn.week_journal_list, name='week_journal_list'),
-    path('journal/week/update/', finn.week_journal_update, name='week_journal_update'),
-    # re_path(r'^ajax/addform_journal_week/$', fin_ajaxs.addform_week_journal,name="addform_week_journal"),
-    # re_path(r'^ajax/delete_week_journal/$', fin_ajaxs.delete_week_journal,name="delete_week_journal"),
+    # path('journal/week/', finn.week_journal_list, name='week_journal_list'),
+    # path('journal/week/update/', finn.week_journal_update, name='week_journal_update'),
+    # # re_path(r'^ajax/addform_journal_week/$', fin_ajaxs.addform_week_journal,name="addform_week_journal"),
+    # # re_path(r'^ajax/delete_week_journal/$', fin_ajaxs.delete_week_journal,name="delete_week_journal"),
 
-    #WALLPAPER
-    path('wallpaper/', info.show_wallpaper, name='show_wallpaper'),
-    # re_path(r'^ajax/synch_jadwal_sholat/$', info_ajaxs.synch_jadwal_sholat,name="synch_jadwal_sholat"),
-    path('wallpaper2/', info.show_wallpaper2, name='show_wallpaper2'),
-    path('standbywallpaper/', info.show_wallpaper3, name='show_wallpaper3'),
-    # re_path(r'^ajax/get_random_slide/$', info_ajaxs.get_random_slide, name='get_random_slide'),
-    path('iqamah/', team_views.iqamah_update, name='iqamah_update'),
-    path('sliderjumat/', info.show_slider_jumat, name='show_slider_jumat'),
-    path('standbywallpaperold/', info.show_standby_wallpaper, name='show_standby_wallpaper'),
+    # #WALLPAPER
+    # path('wallpaper/', info.show_wallpaper, name='show_wallpaper'),
+    # # re_path(r'^ajax/synch_jadwal_sholat/$', info_ajaxs.synch_jadwal_sholat,name="synch_jadwal_sholat"),
+    # path('wallpaper2/', info.show_wallpaper2, name='show_wallpaper2'),
+    # path('standbywallpaper/', info.show_wallpaper3, name='show_wallpaper3'),
+    # # re_path(r'^ajax/get_random_slide/$', info_ajaxs.get_random_slide, name='get_random_slide'),
+    # path('iqamah/', team_views.iqamah_update, name='iqamah_update'),
+    # path('sliderjumat/', info.show_slider_jumat, name='show_slider_jumat'),
+    # path('standbywallpaperold/', info.show_standby_wallpaper, name='show_standby_wallpaper'),
 
-    #INFORMATION
-    path('rekening/', info.show_rekening, name='show_rekening'),
-    path('rekening/list/', info.rekening_list, name='rekening_list'),
-    path('rekening/add/', info.rekening_add, name='rekening_add'),
-    re_path(r'^rekening/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', info.rekening_update, name='rekening_update'),
-    # re_path(r'^ajax/add_rekening_detail/$', info_ajaxs.add_rekening_detail,name="add_rekening_detail"),
+    # #INFORMATION
+    # path('rekening/', info.show_rekening, name='show_rekening'),
+    # path('rekening/list/', info.rekening_list, name='rekening_list'),
+    # path('rekening/add/', info.rekening_add, name='rekening_add'),
+    # re_path(r'^rekening/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', info.rekening_update, name='rekening_update'),
+    # # re_path(r'^ajax/add_rekening_detail/$', info_ajaxs.add_rekening_detail,name="add_rekening_detail"),
 
     #KUTIPAN
-    path('kutipan/', info.show_kutipan, name='show_kutipan'),
-    path('kutipan/list/', info.kutipan_list, name='kutipan_list'),
-    path('kutipan/add/', info.kutipan_add, name='kutipan_add'),
-    re_path(r'^kutipan/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', info.kutipan_update, name='kutipan_update'),
-    # re_path(r'^ajax/add_kutipan_detail/$', info_ajaxs.add_kutipan_detail,name="add_kutipan_detail"),
+    # path('kutipan/', info.show_kutipan, name='show_kutipan'),
+    # path('kutipan/list/', info.kutipan_list, name='kutipan_list'),
+    # path('kutipan/add/', info.kutipan_add, name='kutipan_add'),
+    # re_path(r'^kutipan/(?P<status>\w+):(?P<id>[0-9a-zA-Z-_]+)/$', info.kutipan_update, name='kutipan_update'),
+    # # re_path(r'^ajax/add_kutipan_detail/$', info_ajaxs.add_kutipan_detail,name="add_kutipan_detail"),
 
    
 
@@ -284,11 +293,11 @@ urlpatterns = [
 
    
 
-    re_path(
-    r'^invitation/(?P<event_id>[0-9a-zA-Z-_]+)/$',
-    even.invitation_view,
-    name='invitation'
-),
+#     re_path(
+#     r'^invitation/(?P<event_id>[0-9a-zA-Z-_]+)/$',
+#     even.invitation_view,
+#     name='invitation'
+# ),
 
 ] + static(settings.MEDIA_URL, document_root= settings.MEDIA_ROOT)
 

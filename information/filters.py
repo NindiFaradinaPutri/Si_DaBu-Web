@@ -2,7 +2,7 @@ from audioop import add
 import django_filters as filter
 from django.db.models import Q, CharField, Value, Sum, F, Case, When, Exists, Prefetch
 
-from finance.models import *
+from testingcnn.models import *
 
 class COAGroupFilter(filter.FilterSet):
     keyword = filter.CharFilter(lookup_expr='icontains',label="Kata Kunci",method='search_keyword')

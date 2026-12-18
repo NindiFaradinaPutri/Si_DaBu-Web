@@ -1,0 +1,32 @@
+<section class="card-tebu p-4 shadow-sm d-flex flex-column gap-3">
+
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+        <div>
+            <h2 class="fs-5 fw-semibold mb-1">Peta Persebaran Penyakit Daun Tebu</h2>
+            <p class="text-tebu-secondary mb-0" style="font-size: 14px;">Sebaran titik koordinat hasil klasifikasi lapangan di wilayah Kabupaten Jember &amp; sekitarnya</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-1">
+                <span class="status-dot-error"></span>
+                <span class="text-tebu-secondary" style="font-size: 12px; font-weight: 500;">Titik Karat Tebu</span>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+                <span class="status-dot-success"></span>
+                <span class="text-tebu-secondary" style="font-size: 12px; font-weight: 500;">Titik Mosaik Tebu</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="map-canvas-tebu position-relative w-100 overflow-hidden">
+        <div id="petaTebu" class="w-100 h-100"></div>
+
+        {% if not peta_points %}
+        <div class="position-absolute top-50 start-50 translate-middle text-center text-tebu-secondary px-3 py-2 bg-white border rounded-3 shadow-sm" style="z-index: 500; font-size: 13px;">
+            Belum ada hasil klasifikasi yang memiliki titik koordinat.
+        </div>
+        {% endif %}
+    </div>
+
+    {{ peta_points|json_script:"peta-data" }}
+
+</section>

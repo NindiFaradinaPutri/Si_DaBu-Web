@@ -1,0 +1,62 @@
+<section class="card-tebu p-4 shadow-sm d-flex flex-column gap-4">
+
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+        <div>
+            <h2 class="fs-5 fw-semibold mb-1">Perbandingan Intensitas Penyakit Tebu</h2>
+            <p class="text-tebu-secondary mb-0" style="font-size: 14px;">Tren persentase intensitas serangan penyakit daun tebu periode Januari – Desember {{ tahun }}</p>
+        </div>
+        <div class="d-flex align-items-center gap-3 flex-shrink-0">
+            <div class="d-flex align-items-center gap-1">
+                <span class="d-inline-block rounded-1" style="width: 12px; height: 12px; background-color: #1b5e20;"></span>
+                <span class="text-nowrap" style="font-size: 12px; font-weight: 500;">Penyakit Rust (Karat Daun)</span>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+                <span class="d-inline-block rounded-1" style="width: 12px; height: 12px; background-color: #10b981;"></span>
+                <span class="text-nowrap" style="font-size: 12px; font-weight: 500;">Penyakit Mosaik</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-100 pt-2">
+        <div class="d-flex gap-3">
+
+            <!-- Sumbu Y -->
+            <div class="d-flex flex-column justify-content-between text-end text-tebu-secondary tabular-nums pe-1" style="height: 224px; padding-bottom: 24px; font-size: 12px; font-weight: 500;">
+                {% for tick in grafik.tick_y %}
+                    <span>{{ tick }}%</span>
+                {% endfor %}
+            </div>
+
+            <!-- Grid & bar -->
+            <div class="flex-grow-1 d-flex flex-column">
+                <div class="chart-area position-relative d-flex align-items-end justify-content-between px-2 gap-1">
+
+                    <div class="position-absolute top-0 start-0 end-0 bottom-0 d-flex flex-column justify-content-between" style="pointer-events: none;">
+                        <div class="w-100 border-top" style="border-color: #f1f5f9 !important;"></div>
+                        <div class="w-100 border-top" style="border-color: #f1f5f9 !important;"></div>
+                        <div class="w-100 border-top" style="border-color: #f1f5f9 !important;"></div>
+                        <div class="w-100 border-top" style="border-color: #f1f5f9 !important;"></div>
+                        <div></div>
+                    </div>
+
+                    {% for b in grafik.bulan %}
+                    <div class="position-relative flex-grow-1 d-flex align-items-end justify-content-center gap-1 h-100" style="z-index: 1;">
+                        <div class="chart-bar-rust" style="height: {{ b.rust_tinggi|stringformat:'s' }}%;" title="{{ b.label }} - Rust: {{ b.rust|floatformat:'-1' }}% ({{ b.rust_jumlah }} dari {{ b.total }} sampel)"></div>
+                        <div class="chart-bar-mosaic" style="height: {{ b.mosaic_tinggi|stringformat:'s' }}%;" title="{{ b.label }} - Mosaik: {{ b.mosaic|floatformat:'-1' }}% ({{ b.mosaic_jumlah }} dari {{ b.total }} sampel)"></div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- Label bulan -->
+                <div class="d-flex justify-content-between px-2 pt-2 text-tebu-secondary" style="font-size: 12px; font-weight: 500;">
+                    {% for b in grafik.bulan %}
+                        <span class="flex-grow-1 text-center">{{ b.label }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>

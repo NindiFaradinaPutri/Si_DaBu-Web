@@ -1,0 +1,37 @@
+<section class="card-tebu p-3 shadow-sm d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+
+    <!-- Upload & Hapus -->
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-tebu-primary d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-sm"
+                data-bs-toggle="modal" data-bs-target="#modalUpload">
+            <i class="bi bi-upload"></i>
+            <span>Upload</span>
+        </button>
+        <button type="button" class="btn btn-tebu-outline d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3"
+                data-bs-toggle="modal" data-bs-target="#modalUploadZip">
+            <i class="bi bi-file-earmark-zip"></i>
+            <span>Upload ZIP</span>
+        </button>
+        <button type="button" id="tombolHapus" class="btn btn-tebu-delete d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3"
+                data-bs-toggle="modal" data-bs-target="#modalHapus" disabled>
+            <i class="bi bi-trash text-tebu-error"></i>
+            <span>Hapus</span>
+        </button>
+        <span id="jumlahDipilih" class="text-tebu-secondary ps-2 tabular-nums" style="font-size: 14px;">0 item dipilih</span>
+    </div>
+
+    <!-- Filter kelas -->
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{% url 'dataset_list' %}"
+           class="btn filter-pill {% if not penyakit_aktif %}active{% endif %} px-3 py-1 rounded-pill">
+            Semua ({{ total_semua }})
+        </a>
+        {% for p in filter_pills %}
+        <a href="{% url 'dataset_list' %}?penyakit={{ p.pk }}"
+           class="btn filter-pill {% if penyakit_aktif == p.pk %}active{% endif %} px-3 py-1 rounded-pill">
+            {{ p.nama_penyakit }} ({{ p.jumlah }})
+        </a>
+        {% endfor %}
+    </div>
+
+</section>

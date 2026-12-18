@@ -1,0 +1,28 @@
+<div class="modal fade" id="modalHapusRiwayat" tabindex="-1" aria-labelledby="judulHapusRiwayat" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 12px;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-semibold text-danger" id="judulHapusRiwayat">Hapus Riwayat</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-trash text-tebu-error" style="font-size: 44px;"></i>
+                <p class="mt-3 mb-1 fw-semibold">Hapus <span id="jumlahHapusModal">0</span> riwayat terpilih?</p>
+                <p class="text-tebu-secondary small mb-0">
+                    Foto sampel ikut dihapus permanen, dan angka di dashboard (grafik serta peta) akan berubah.
+                </p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center gap-2">
+                <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                {# checkbox di daftar terhubung ke form ini lewat atribut form="formHapusRiwayat" #}
+                <form id="formHapusRiwayat" method="post" action="{% url 'riwayat_hapus' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="f_q" value="{{ q }}">
+                    <input type="hidden" name="f_penyakit" value="{{ penyakit_aktif }}">
+                    <input type="hidden" name="f_page" value="{{ page.number }}">
+                    <button type="submit" class="btn btn-danger px-4">Ya, Hapus</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

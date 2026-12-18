@@ -1,0 +1,33 @@
+<header class="tebu-topbar px-3 px-md-4 d-flex align-items-center justify-content-between">
+
+    <div class="d-flex align-items-center gap-3">
+        <button type="button" class="notif-btn d-flex d-lg-none align-items-center justify-content-center" id="tebuSidebarToggle" aria-label="Buka menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+        <a href="/admin/profile/" class="topbar-brand d-flex align-items-center gap-2 text-decoration-none" aria-label="SiDabu">
+            <img src="/media/logo/logo-full.png" alt="Logo SiDabu" class="topbar-logo" width="32" height="32">
+            <span class="fw-semibold text-tebu-primary d-none d-sm-inline">SiDabu</span>
+        </a>
+        <span class="topbar-divider d-none d-md-block"></span>
+        <h1 class="fs-4 fw-semibold mb-0">{{ title|default:"Dashboard" }}</h1>
+        <span class="status-pill-active d-none d-sm-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill">
+            <span class="status-dot-success"></span>
+            <span>CNN {{ model_cnn.nama }} Aktif ({{ model_cnn.akurasi }}%)</span>
+        </span>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+        <button type="button" class="notif-btn d-flex align-items-center justify-content-center position-relative" aria-label="Notifikasi">
+            <i class="bi bi-bell"></i>
+            <span class="status-dot-error position-absolute" style="top: 6px; right: 6px;"></span>
+        </button>
+        <div class="d-flex align-items-center gap-2 ps-3 border-start">
+            <div class="avatar-circle rounded-circle d-flex align-items-center justify-content-center">{{ inisial }}</div>
+            <div class="d-none d-sm-flex flex-column">
+                <span class="lh-sm" style="font-size: 14px;">{{ nama_lengkap }}</span>
+                <span class="text-tebu-secondary" style="font-size: 12px; font-weight: 500;">Administrator</span>
+            </div>
+        </div>
+    </div>
+
+</header>

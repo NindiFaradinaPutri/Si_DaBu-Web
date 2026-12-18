@@ -59,15 +59,15 @@ from django.db.models import Value
 #Set Logg
 import logging
 
-from event.forms import EventForm, EventPhotoForm
-from participant.models import Participant
+# from event.forms import EventForm, EventPhotoForm
+# from participant.models import Participant
 from profile.models import Technology
 logger = logging.getLogger(__file__)
 
 from app.decorators import *
 from utils.utils import *
 from banner.models import *
-from event.models import *
+from tebu.models import *
 from banner.forms import *
 
 #Set Masking

@@ -1,0 +1,107 @@
+/* =========================================================
+   Manajemen Pengendalian TebuScan AI
+   (gaya dasar sidebar/topbar/card ada di dashboard_tebu.css)
+========================================================= */
+
+:root {
+    --tebu-primary-hover: #144a18;
+    --tebu-surface-dim: #f8fafc;
+    --tebu-surface-container: #f1f5f9;
+    --tebu-text-muted: #94a3b8;
+}
+
+.text-tebu-muted { color: var(--tebu-text-muted); }
+
+.card-tebu {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.card-tebu.sedang-diedit {
+    border-color: var(--tebu-primary);
+    box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.12);
+}
+
+/* ---------- Form ---------- */
+.form-label-tebu {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.form-control-tebu,
+.form-select-tebu {
+    background-color: var(--tebu-surface-dim);
+    border: 1px solid var(--tebu-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    color: #0f172a;
+}
+.form-control-tebu::placeholder {
+    color: var(--tebu-text-muted);
+}
+.form-control-tebu:focus,
+.form-select-tebu:focus {
+    background-color: var(--tebu-surface-dim);
+    border-color: var(--tebu-primary);
+    box-shadow: 0 0 0 0.2rem rgba(27, 94, 32, 0.15);
+    color: #0f172a;
+}
+
+.btn-tebu-primary {
+    background-color: var(--tebu-primary);
+    border-color: var(--tebu-primary);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.btn-tebu-primary:hover,
+.btn-tebu-primary:focus {
+    background-color: var(--tebu-primary-hover);
+    border-color: var(--tebu-primary-hover);
+    color: #ffffff;
+}
+
+/* ---------- Daftar ---------- */
+.btn-action-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--tebu-surface-container);
+    border: 0;
+    color: var(--tebu-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-action-edit:hover {
+    background-color: rgba(27, 94, 32, 0.1);
+    color: var(--tebu-primary);
+}
+.btn-action-delete:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--tebu-error);
+}
+
+.dot-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.count-pill {
+    background-color: #ffffff;
+    border: 1px solid var(--tebu-border);
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--tebu-secondary);
+    font-variant-numeric: tabular-nums;
+}

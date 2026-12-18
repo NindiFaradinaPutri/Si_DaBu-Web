@@ -1,0 +1,49 @@
+<section class="d-flex flex-column gap-3">
+
+    <div class="d-flex align-items-center justify-content-between">
+        <h2 class="h6 fw-semibold mb-0" style="font-size: 1.0625rem;">Daftar Rekomendasi Aktif</h2>
+        <span class="count-pill">{{ total_data }} Data Tersimpan</span>
+    </div>
+
+    {% for p in items %}
+    <article class="card-tebu p-4 d-flex flex-column gap-2{% if edit_obj and edit_obj.pk == p.pk %} sedang-diedit{% endif %}">
+        <div class="d-flex align-items-start justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2">
+                {% if p.penyakit.kode_label|lower == 'rust' %}
+                    <span class="dot-indicator" style="background-color: var(--tebu-error);"></span>
+                {% elif p.penyakit.kode_label|lower == 'mosaic' %}
+                    <span class="dot-indicator" style="background-color: var(--tebu-primary);"></span>
+                {% else %}
+                    <span class="dot-indicator" style="background-color: var(--tebu-success);"></span>
+                {% endif %}
+                <h3 class="h6 fw-semibold mb-0" style="font-size: 1.0625rem;">{{ p.penyakit.nama_penyakit }}</h3>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+                <a href="{% url 'pengendalian_edit' p.pk %}" class="btn-action-icon btn-action-edit" aria-label="Edit {{ p.penyakit.nama_penyakit }}">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button type="button" class="btn-action-icon btn-action-delete" aria-label="Hapus {{ p.penyakit.nama_penyakit }}"
+                        data-bs-toggle="modal" data-bs-target="#modalHapusPengendalian"
+                        data-url="{% url 'pengendalian_hapus' p.pk %}" data-nama="{{ p.penyakit.nama_penyakit }}">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column gap-1" style="font-size: 0.875rem;">
+            <p class="mb-0 text-tebu-secondary"><strong class="text-body">Deskripsi:</strong> {{ p.deskripsi|linebreaksbr }}</p>
+            {% if p.penyebab %}
+            <p class="mb-0 text-tebu-secondary"><strong class="text-body">Penyebab:</strong> {{ p.penyebab|linebreaksbr }}</p>
+            {% endif %}
+            <p class="mb-0 text-tebu-secondary"><strong class="text-body">Rekomendasi:</strong> {{ p.rekomendasi|linebreaksbr }}</p>
+        </div>
+    </article>
+    {% empty %}
+    <div class="card-tebu p-5 text-center text-tebu-secondary">
+        <i class="bi bi-heart-pulse fs-1 d-block mb-2"></i>
+        <p class="mb-1 fw-semibold">Belum ada rekomendasi pengendalian.</p>
+        <p class="mb-0" style="font-size: 0.875rem;">Isi form di samping lalu klik Tambah.</p>
+    </div>
+    {% endfor %}
+
+</section>

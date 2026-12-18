@@ -50,13 +50,14 @@ from django.utils.safestring import SafeString
 from django.http import Http404
 from django.views.decorators.csrf import csrf_exempt
 from django.core.files.base import ContentFile
-from participant.models import Participant
+
 from rest_framework.authtoken.models import Token
 from django.db.models.functions import Replace
 from django.db.models import Value
 #Notifications
 from django.views.decorators.http import require_POST
-from participant.models import Notifications
+from tebu.ajaxs import *
+from tebu.models import * 
 
 
 #Set Loggin
@@ -68,7 +69,7 @@ from utils.utils import *
 from app.decorators import *
 from authentication.forms import *
 from authentication.models import *
-from event.models import *
+from tebu.models import *
 
 #Set Masking
 from hashids import Hashids
@@ -433,6 +434,7 @@ def login(request):
             #Check Login
             validasi_user = UserData.objects.filter(Q(username__iexact = username) | Q(email__iexact = username)).first()
             if not validasi_user:
+                messages.add_message(request,messages.ERROR,str('Username salah'))
                 return redirect('/home/')
             elif validasi_user:
                 is_user = validasi_user.is_user 
@@ -452,9 +454,15 @@ def login(request):
 
             if not has_access:
                 messages.add_message(request,messages.ERROR,str('Anda tidak memiliki akses'))
-                context = {'title':title,'loginForm':loginForm,'background':background}
-                return render(request, 'frontend/auth/login.html', context)
-            
+                return redirect('/home/')
+
+            if not validasi_user.check_password(request.POST.get('password', '')):
+                messages.add_message(request,messages.ERROR,str('Password salah'))
+                return redirect('/home/')
+
+            if not token and not validasi_user.is_active:
+                messages.add_message(request,messages.ERROR,str('Akun Anda belum diaktivasi'))
+                return redirect('/home/')
 
             if username and token:
                 try:
@@ -465,12 +473,14 @@ def login(request):
                             acc_is_active.is_validate = True
                             acc_is_active.save()
                      
-                            user_login(request, acc_is_active)
-                            
-                            if group == 'User':
-                                return redirect('/user/post/reg/')
-                            elif group == 'Admin':
-                                return redirect('/admin/post/reg/')
+                        user_login(request, acc_is_active)
+
+                        if group == 'User':
+                            return redirect('/user/profile/')
+                        elif group == 'Admin':
+                            return redirect('/admin/profile/')
+                        else:
+                            return redirect('/home/')
 
                     else:
                         raise forms.ValidationError(
@@ -480,13 +490,11 @@ def login(request):
                 except ValidationError as e:
                     logger.info("Login "+str(e.message))
                     messages.add_message(request,messages.ERROR,str(e.message))
-                    context = {'title':title,'loginForm':loginForm,'background':background}
-                    return render(request, 'frontend/login.html', context)
+                    return redirect('/home/')
                 except Exception as e:
                     logger.info("Login "+str(e.args[0]))
                     messages.add_message(request,messages.ERROR,str(e.args[0]))
-                    context = {'title':title,'loginForm':loginForm,'background':background}
-                    return render(request, 'frontend/login.html', context)
+                    return redirect('/home/')
             elif loginForm.is_valid():
                 with transaction.atomic():
                     try:
@@ -499,7 +507,6 @@ def login(request):
                         request.session.modified = True
 
                         data_profile = UserProfile.objects.get_by_user(user_id = user_id)
-                        user_address = UserAddress.objects.get_by_user(user_id = user_id)
 
                         if data_profile:
                             request.session['pengguna_profile'] = data_profile
@@ -514,42 +521,30 @@ def login(request):
                         if next_page:
                             return HttpResponseRedirect(next_page)
                         if loginForm.user_cache.groups.all()[0].name == 'User':
-                            if data_profile and user_address:
-                                return redirect('/user/profile/')
-                            else:
-                                return redirect('/user/post/reg/')
+                            return redirect('/user/profile/')
                         elif loginForm.user_cache.groups.all()[0].name == 'Admin':
-                            if data_profile and user_address:
-                                return redirect('/admin/profile/')
-                            else:
-                                return redirect('/admin/post/reg/')
+                            return redirect('/admin/profile/')
                         else:
                             return redirect('/home/')
                     except ValidationError as e:
                         logger.info("Login "+str(e.message))
-                        loginForm.add_error(None, str(e.message))
-                        context = {'title':title,'loginForm':loginForm,'background':background}
-                        return render(request, 'frontend/auth/login.html', context)
+                        messages.add_message(request,messages.ERROR,str(e.message))
+                        return redirect('/home/')
                     except Exception as e:
                         logger.info("Login "+str(e.args[0]))
-                        loginForm.add_error(None, str(e.args[0]))
-                        context = {'title':title,'loginForm':loginForm,'background':background}
-                        return render(request, 'frontend/auth/login.html', context)
+                        messages.add_message(request,messages.ERROR,str(e.args[0]))
+                        return redirect('/home/')
             else:
                 messages.add_message(request,messages.ERROR,str('Username atau password tidak dikenali'))
-                loginForm = LoginForm(request.POST)
-                context = {'title':title,'loginForm':loginForm,'background':background}
-                return render(request, 'frontend/auth/login.html', context)
+                return redirect('/home/')
         except ValidationError as e:
-                logger.info("Login "+str(e.message))
-                messages.add_message(request,messages.ERROR,str(e.message))
-                context = {'title':title,'loginForm':loginForm,'background':background}
-                return render(request, 'frontend/auth/login.html', context)
+            logger.info("Login "+str(e.message))
+            messages.add_message(request,messages.ERROR,str(e.message))
+            return redirect('/home/')
         except Exception as e:
             logger.info("Login "+str(e.args[0]))
             messages.add_message(request,messages.ERROR,str(e.args[0]))
-            context = {'title':title,'loginForm':loginForm,'background':background}
-            return render(request, 'frontend/auth/login.html', context)
+            return redirect('/home/')
     else:
         loginForm = LoginForm()
         
@@ -843,217 +838,53 @@ def login(request):
 
 #         return render(request, 'backend/profile/user_profile.html', context)
 
+
+
+
+def _inisial(nama):
+    kata = (nama or '').split()
+    return ''.join(k[0] for k in kata[:2]).upper() or 'A'
+
+
 @login_required(login_url='/admin/who-login/')
-@admin_only
+@admin_only  # datang dari "from app.decorators import *" lewat tebu.ajaxs
 def admin_profile(request):
+    """Dashboard admin TebuScan AI.
+    Fungsi hitung (intensitas_bulanan, data_grafik, kpi_*, titik_peta) ada di tebu/ajaxs.py."""
+    tahun = timezone.localdate().year
 
-    assert isinstance(request, HttpRequest)
+    seri = intensitas_bulanan(tahun)
+    nama_lengkap = request.user.fullname
 
-    title = 'Profil Admin'
-    menu = ['Profil Admin', 'Profil']
+    context = {
+        'title': 'Dashboard',
+        'menu': ['Dashboard', 'Profil'],
+        'time': timezone.localtime().time(),
 
-    if request.user.is_authenticated:
+        # data user (dipertahankan karena mungkin dipakai layout)
+        'user': request.user,
+        'user_profile': UserProfile.objects.filter(user=request.user).first(),
+        'user_photo': UserPhoto.objects.get_by_user(user_id=request.user.id),
+        'user_address': UserAddress.objects.get_by_user(user_id=request.user.id),
+        'user_description': UserDescription.objects.filter(user_id=request.user.id).first(),
+        'nama_lengkap': nama_lengkap,
+        'inisial': _inisial(nama_lengkap),
 
-        user_profile = UserProfile.objects.filter(
-            user=request.user
-        ).first()
+        # pill status model CNN di header (ubah di settings.py bila model diganti)
+        'model_cnn': getattr(settings, 'CNN_MODEL_INFO',
+                             {'nama': 'MobileNetV2', 'akurasi': '95,01'}),
 
-        user_photo = UserPhoto.objects.get_by_user(
-            user_id=request.user.id
-        )
+        # kartu KPI
+        'tahun': tahun,
+        'kpi_rust': kpi_penyakit(seri, 'rust'),
+        'kpi_mosaic': kpi_penyakit(seri, 'mosaic'),
+        'kpi_total': kpi_total(),
 
-        user_address = UserAddress.objects.get_by_user(
-            user_id=request.user.id
-        )
-
-        user_description = UserDescription.objects.filter(
-            user_id=request.user.id
-        ).first()
-
-        # =========================
-        # EVENT STATS
-        # =========================
-        now = timezone.now()
-
-        today = now.date()
-        current_time = now.time()
-
-        total_events = Event.objects.count()
-
-        upcoming_events = Event.objects.filter(
-
-            Q(date__gt=today) |
-
-            Q(
-                date=today,
-                time__gte=current_time
-            )
-
-        )
-
-        upcoming_events_count = upcoming_events.count()
-
-        active_events = Event.objects.filter(
-            date=today,
-            time__hour=current_time.hour
-        )
-
-        # =========================
-        # REGISTERED
-        # =========================
-        registered_count = active_events.count()
-
-        # =========================
-        # GLOBAL PARTICIPANT
-        # =========================
-        total_participants = Participant.objects.count()
-
-        present_count = Participant.objects.filter(
-            status_user_id__status_name__iexact="Present"
-        ).count()
-
-        # =========================
-        # CHECK-IN RATE
-        # =========================
-        checkin_rate = 0
-
-        if total_participants > 0:
-
-            checkin_rate = round(
-                (present_count / total_participants) * 100
-            )
-
-        # =========================
-        # EVENT ORDER PRIORITY
-        # =========================
-        events_qs = Event.objects.prefetch_related(
-            'eventphoto_set'
-        ).annotate(
-
-            event_priority=Case(
-
-                # upcoming event
-                When(
-                    date__gt=today,
-                    then=Value(0)
-                ),
-
-                # live event (hari ini & jam sekarang)
-                When(
-                    date=today,
-                    time__hour=current_time.hour,
-                    then=Value(0)
-                ),
-
-                # incoming hari ini
-                When(
-                    date=today,
-                    time__gte=current_time,
-                    then=Value(0)
-                ),
-
-                # finished
-                default=Value(1),
-
-                output_field=IntegerField()
-            )
-
-        ).order_by(
-
-            # upcoming/live dulu
-            'event_priority',
-
-            # upcoming urut terdekat
-            'date',
-            'time'
-        )
-
-        # =========================
-        # EVENT LIST
-        # =========================
-        events = []
-
-        for event in events_qs:
-
-            # =========================
-            # STATUS LOGIC
-            # =========================
-            status = "EVENT FINISHED"
-            badge_class = "bg-secondary text-white"
-
-            if event.date > today:
-
-                status = "INCOMING"
-                badge_class = "bg-warning text-dark"
-
-            elif event.date == today:
-
-                if event.time:
-
-                    # LIVE jika jam sama
-                    if event.time.hour == current_time.hour:
-
-                        status = "LIVE"
-                        badge_class = "bg-danger text-white"
-
-                    # UPCOMING jika belum mulai
-                    elif event.time > current_time:
-
-                        status = "INCOMING"
-                        badge_class = "bg-warning text-dark"
-
-                    # FINISHED jika lewat
-                    else:
-
-                        status = "EVENT FINISHED"
-                        badge_class = "bg-secondary text-white"
-
-                else:
-
-                    status = "LIVE"
-                    badge_class = "bg-danger text-white"
-
-            else:
-
-                status = "EVENT FINISHED"
-                badge_class = "bg-secondary text-white"
-
-            # =========================
-            # ATTACH ATTRIBUTE
-            # =========================
-            event.status = status
-            event.badge_class = badge_class
-
-            events.append(event)
-
-        context = {
-
-            'title': title,
-            'menu': menu,
-
-            'user': request.user,
-            'user_profile': user_profile,
-            'user_photo': user_photo,
-            'user_address': user_address,
-            'user_description': user_description,
-
-            'time': datetime.now().time(),
-
-            # stats
-            'total_events': total_events,
-            'upcoming_events_count': upcoming_events_count,
-            'registered_count': registered_count,
-            'checkin_rate': checkin_rate,
-
-            # events
-            'events': events,
-        }
-
-        return render(
-            request,
-            'backend/profile/user_profile.html',
-            context
-        )
+        # grafik batang & peta
+        'grafik': data_grafik(seri),
+        'peta_points': titik_peta(),
+    }
+    return render(request, 'backend/profile/admin_profile.html', context)
 
 @login_required(login_url='/admin/who-login/')
 @admin_only

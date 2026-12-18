@@ -61,10 +61,10 @@ from rest_framework.response import Response
 from app.decorators import *
 from gallery.models import *
 from authentication.models import *
-from event.models import *
-from event.serializers import *
-from participant.models import *
-from participant.serializers import *
+from tebu.models import *
+from tebu.serializers import *
+# from participant.models import *
+# from participant.serializers import *
 from portfolio.models import *
 from portfolio.serializers import *
 from utils.utils import *

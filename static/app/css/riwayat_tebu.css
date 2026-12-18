@@ -1,0 +1,206 @@
+/* =========================================================
+   Riwayat Klasifikasi TebuScan AI
+   (gaya dasar sidebar/topbar/card ada di dashboard_tebu.css)
+========================================================= */
+
+:root {
+    --tebu-primary-hover: #144a18;
+    --tebu-surface-dim: #f8fafc;
+    --tebu-surface-container: #f1f5f9;
+    --tebu-text-muted: #94a3b8;
+}
+
+.card-tebu {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* ---------- Toolbar ---------- */
+.form-control-tebu,
+.form-select-tebu {
+    background-color: var(--tebu-surface-dim);
+    border: 1px solid var(--tebu-border);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #0f172a;
+}
+.form-control-tebu::placeholder {
+    color: var(--tebu-text-muted);
+}
+.form-control-tebu:focus,
+.form-select-tebu:focus {
+    background-color: var(--tebu-surface-dim);
+    border-color: var(--tebu-primary);
+    box-shadow: 0 0 0 0.2rem rgba(27, 94, 32, 0.15);
+    color: #0f172a;
+}
+
+.search-icon-tebu {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--tebu-secondary);
+    pointer-events: none;
+}
+
+.btn-tebu-delete {
+    background-color: #ffffff;
+    border: 1px solid var(--tebu-error);
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease;
+}
+.btn-tebu-delete:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: var(--tebu-error);
+    color: #0f172a;
+}
+.btn-tebu-delete:disabled {
+    background-color: #ffffff;
+    border-color: var(--tebu-error);
+    color: #0f172a;
+    opacity: .45;
+}
+
+/* ---------- Kartu riwayat ---------- */
+.history-card-tebu {
+    background-color: #ffffff;
+    border: 1px solid var(--tebu-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s ease;
+}
+.history-card-tebu:hover {
+    border-color: rgba(27, 94, 32, 0.4);
+}
+
+.sample-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+.sample-icon-error   { background-color: rgba(239, 68, 68, 0.1);  color: var(--tebu-error); }
+.sample-icon-primary { background-color: rgba(27, 94, 32, 0.1);   color: var(--tebu-primary); }
+.sample-icon-success { background-color: rgba(16, 185, 129, 0.1); color: var(--tebu-success); }
+.sample-icon-ragu    { background-color: var(--tebu-surface-container); color: var(--tebu-secondary); }
+
+.badge-karat,
+.badge-mosaik,
+.badge-sehat,
+.badge-ragu {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+.badge-karat {
+    background-color: var(--tebu-surface-container);
+    border: 1px solid var(--tebu-border);
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.badge-mosaik {
+    background-color: rgba(27, 94, 32, 0.1);
+    color: var(--tebu-primary);
+    display: inline-block;
+}
+.badge-sehat {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--tebu-primary);
+    display: inline-block;
+}
+.badge-ragu {
+    background-color: var(--tebu-surface-container);
+    border: 1px solid var(--tebu-border);
+    color: var(--tebu-secondary);
+    display: inline-block;
+}
+
+.btn-detail-tebu {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--tebu-surface-container);
+    border: 0;
+    color: var(--tebu-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-detail-tebu:hover {
+    background-color: rgba(27, 94, 32, 0.1);
+    color: var(--tebu-primary);
+}
+
+.form-check-input-tebu {
+    width: 16px;
+    height: 16px;
+    border-color: var(--tebu-border);
+    cursor: pointer;
+}
+.form-check-input-tebu:checked {
+    background-color: var(--tebu-primary);
+    border-color: var(--tebu-primary);
+}
+.form-check-input-tebu:focus {
+    box-shadow: 0 0 0 0.2rem rgba(27, 94, 32, 0.15);
+    border-color: var(--tebu-primary);
+}
+
+/* ---------- Halaman detail ---------- */
+.detail-foto {
+    aspect-ratio: 4 / 3;
+    background-color: var(--tebu-surface-container);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.detail-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.detail-info > div {
+    display: flex;
+    gap: 1rem;
+    padding: .6rem 0;
+    border-top: 1px solid var(--tebu-border);
+    font-size: 0.875rem;
+}
+.detail-info dt {
+    flex: 0 0 96px;
+    font-weight: 500;
+    color: var(--tebu-secondary);
+}
+.detail-info dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.prob-track {
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--tebu-surface-container);
+    overflow: hidden;
+}
+.prob-bar {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--tebu-primary);
+}

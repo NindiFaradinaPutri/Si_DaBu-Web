@@ -37,9 +37,9 @@ from collections import Counter
 from django_tables2 import RequestConfig
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
-from event.models import *
+from tebu.models import *
 from form.models import FormResponse
-from participant.models import *
+
 from rest_framework import status
 from rest_framework.response import Response
 import re

@@ -1,0 +1,238 @@
+/* =========================================================
+   Dashboard admin TebuScan AI
+   Dipakai oleh: backend/profile/user_profile.html
+                 backend/header/sidebar_tebu.html
+                 backend/header/topbar_tebu.html
+========================================================= */
+
+:root {
+    --tebu-primary: #1b5e20;
+    --tebu-secondary: #475569;
+    --tebu-error: #ef4444;
+    --tebu-success: #10b981;
+    --tebu-border: #e2e8f0;
+    --tebu-bg: #f4faff;
+    --tebu-sidebar-w: 256px;
+    --tebu-header-h: 64px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--tebu-bg);
+    color: #0f172a;
+}
+
+/* ---------- Warna & util ---------- */
+.text-tebu-primary   { color: var(--tebu-primary); }
+.text-tebu-secondary { color: var(--tebu-secondary); }
+.text-tebu-error     { color: var(--tebu-error); }
+.tabular-nums        { font-variant-numeric: tabular-nums; }
+
+/* ---------- Sidebar ---------- */
+.tebu-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--tebu-sidebar-w);
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-right: 1px solid var(--tebu-border);
+    transition: transform .25s ease;
+}
+
+.brand-logo,
+.topbar-logo {
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+.brand-logo { width: 40px; height: 40px; }
+.topbar-logo { width: 32px; height: 32px; }
+.topbar-divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--tebu-border);
+}
+.topbar-brand:hover { opacity: .85; }
+
+.brand-icon-box {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background-color: var(--tebu-primary);
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+.nav-link-tebu,
+.nav-link-logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.nav-link-tebu {
+    color: var(--tebu-secondary);
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.nav-link-tebu:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+.nav-link-tebu.active {
+    background-color: var(--tebu-primary);
+    color: #ffffff;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.nav-link-logout {
+    color: #0f172a;
+    transition: background-color 150ms ease-out;
+}
+.nav-link-logout:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #0f172a;
+}
+
+.tebu-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1035;
+    background: rgba(15, 23, 42, .4);
+}
+
+/* ---------- Top bar ---------- */
+.tebu-topbar {
+    position: fixed;
+    top: 0;
+    left: var(--tebu-sidebar-w);
+    right: 0;
+    height: var(--tebu-header-h);
+    z-index: 1030;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--tebu-border);
+}
+
+.status-pill-active {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--tebu-primary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-dot-success,
+.status-dot-error {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    display: inline-block;
+}
+.status-dot-success { background-color: var(--tebu-success); }
+.status-dot-error   { background-color: var(--tebu-error); }
+
+.notif-btn {
+    width: 36px;
+    height: 36px;
+    background-color: #f8fafc;
+    border: 1px solid var(--tebu-border);
+    border-radius: 8px;
+    color: var(--tebu-secondary);
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    background-color: rgba(27, 94, 32, 0.1);
+    color: var(--tebu-primary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ---------- Konten utama ---------- */
+.tebu-main {
+    margin-left: var(--tebu-sidebar-w);
+    padding: calc(var(--tebu-header-h) + 1.5rem) 1.5rem 1.5rem;
+    min-width: 0;
+}
+
+.card-tebu {
+    background-color: #ffffff;
+    border: 1px solid var(--tebu-border);
+    border-radius: 12px;
+}
+
+.kpi-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+}
+.kpi-value {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Grafik batang ---------- */
+.chart-area {
+    height: 224px;
+    border-left: 1px solid var(--tebu-border);
+    border-bottom: 1px solid var(--tebu-border);
+}
+.chart-bar-rust,
+.chart-bar-mosaic {
+    width: 14px;
+    border-radius: 4px 4px 0 0;
+}
+.chart-bar-rust   { background-color: var(--tebu-primary); }
+.chart-bar-mosaic { background-color: var(--tebu-success); }
+
+/* ---------- Peta ---------- */
+.map-canvas-tebu {
+    height: 320px;
+    isolation: isolate;               /* z-index Leaflet tidak menembus top bar */
+    background-color: var(--tebu-bg);
+    border: 1px solid var(--tebu-border);
+    border-radius: 8px;
+}
+
+.tebu-pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+.map-pin-badge {
+    background-color: #ffffff;
+    border: 1px solid var(--tebu-border);
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 991.98px) {
+    .tebu-sidebar { transform: translateX(-100%); }
+    .tebu-sidebar.open { transform: translateX(0); }
+    .tebu-sidebar.open + .tebu-sidebar-backdrop { display: block; }
+
+    .tebu-topbar { left: 0; }
+    .tebu-main   { margin-left: 0; }
+}
+
+@media (max-width: 575.98px) {
+    .kpi-value { font-size: 36px; }
+}

@@ -3,19 +3,16 @@ from django.db import models
 from django.contrib.auth.models import Group, Permission
 from django.contrib.auth.models import BaseUserManager, AbstractBaseUser,PermissionsMixin
 from django.core.validators import MaxValueValidator, MinValueValidator, MinLengthValidator
-from participant.models import Participant
 from utils.functions import *
 # from utils.utils import *
 
-from event.models import *
+from tebu.models import *
 
 from hashids import Hashids
 hashid = Hashids(salt='silatama systems.', min_length=16)
 
 #START FORM MODEL
 class Form(models.Model):
-
-    id_event = models.ForeignKey(Event,on_delete=models.CASCADE, null=False, blank=False)
     form_name = models.CharField(max_length=150, null=False, blank=False)
     status = models.BooleanField(default=True)
     creation_date = models.DateTimeField(auto_now_add=True, blank=False)
@@ -82,7 +79,7 @@ class FormQuestionOption(models.Model):
 
 class FormResponse(models.Model):
     form = models.ForeignKey(Form, on_delete=models.CASCADE, null=True, blank=True)
-    participant = models.ForeignKey(Participant, on_delete=models.CASCADE, null=False, blank=False)
+    
     data_response = models.JSONField()
     creation_date = models.DateTimeField(auto_now_add=True, blank=False)
     update_date = models.DateTimeField(auto_now=True, blank=False)

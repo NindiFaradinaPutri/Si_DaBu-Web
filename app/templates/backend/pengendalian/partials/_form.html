@@ -1,0 +1,64 @@
+<section class="card-tebu p-4 d-flex flex-column gap-3{% if edit_obj %} sedang-diedit{% endif %}">
+
+    <div class="pb-3 border-bottom">
+        <h2 class="h6 fw-semibold mb-1" style="font-size: 1.0625rem;">
+            {% if edit_obj %}Edit Rekomendasi Penyakit{% else %}Form Rekomendasi Penyakit{% endif %}
+        </h2>
+        <p class="mb-0 text-tebu-secondary" style="font-size: 0.875rem;">
+            {% if edit_obj %}
+                Ubah panduan penanganan untuk <strong>{{ edit_obj.penyakit.nama_penyakit }}</strong>.
+            {% else %}
+                Tambahkan atau perbarui panduan penanganan penyakit daun tebu.
+            {% endif %}
+        </p>
+    </div>
+
+    <form class="d-flex flex-column gap-3" method="post"
+          action="{% if edit_obj %}{% url 'pengendalian_edit' edit_obj.pk %}{% else %}{% url 'pengendalian_list' %}{% endif %}">
+        {% csrf_token %}
+
+        {% if not form.fields.penyakit.queryset.exists %}
+        <div class="alert alert-warning small mb-0">
+            Belum ada data penyakit. Tambahkan data penyakit terlebih dahulu sebelum membuat rekomendasi.
+        </div>
+        {% endif %}
+
+        <div>
+            <label for="{{ form.penyakit.id_for_label }}" class="form-label form-label-tebu">Nama penyakit</label>
+            {{ form.penyakit }}
+            {% for e in form.penyakit.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div>
+            <label for="{{ form.deskripsi.id_for_label }}" class="form-label form-label-tebu">Deskripsi singkat</label>
+            {{ form.deskripsi }}
+            {% for e in form.deskripsi.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div>
+            <label for="{{ form.penyebab.id_for_label }}" class="form-label form-label-tebu">Penyebab <span class="text-tebu-muted fw-normal">(opsional)</span></label>
+            {{ form.penyebab }}
+            {% for e in form.penyebab.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div>
+            <label for="{{ form.rekomendasi.id_for_label }}" class="form-label form-label-tebu">Rekomendasi pengendalian</label>
+            {{ form.rekomendasi }}
+            {% for e in form.rekomendasi.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="d-flex gap-2 mt-1">
+            <button type="submit" class="btn btn-tebu-primary flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+                {% if edit_obj %}
+                    <i class="bi bi-check-lg"></i><span>Simpan Perubahan</span>
+                {% else %}
+                    <i class="bi bi-plus-lg"></i><span>Tambah</span>
+                {% endif %}
+            </button>
+            {% if edit_obj %}
+            <a href="{% url 'pengendalian_list' %}" class="btn btn-light px-3 d-flex align-items-center">Batal</a>
+            {% endif %}
+        </div>
+    </form>
+
+</section>

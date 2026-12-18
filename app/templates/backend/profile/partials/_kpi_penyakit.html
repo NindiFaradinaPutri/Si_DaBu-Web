@@ -1,0 +1,43 @@
+{% load l10n %}
+{# Satu kartu KPI penyakit. Parameter: judul, ikon, kpi, jenis ("jamur"/"virus"), patogen #}
+<div class="col-12 col-md-4">
+    <div class="card-tebu p-4 shadow-sm h-100 d-flex flex-column justify-content-between gap-3">
+        <div class="d-flex align-items-center justify-content-between">
+            <span class="fw-semibold text-tebu-secondary" style="font-size: 16px;">{{ judul }}</span>
+            {% if kpi.waspada %}
+            <div class="kpi-icon-box d-flex align-items-center justify-content-center text-tebu-error" style="background-color: rgba(239, 68, 68, 0.1);">
+            {% else %}
+            <div class="kpi-icon-box d-flex align-items-center justify-content-center text-tebu-primary" style="background-color: rgba(16, 185, 129, 0.1);">
+            {% endif %}
+                <i class="bi {{ ikon }} fs-5"></i>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-baseline gap-2 flex-wrap">
+            <span class="kpi-value text-tebu-primary">{{ kpi.nilai|floatformat:"-1" }}%</span>
+            {% if not kpi.ada_data %}
+                <span class="px-2 py-1 rounded-pill text-tebu-secondary text-nowrap" style="background-color: #f1f5f9; font-size: 12px; font-weight: 500;">
+                    Belum ada data
+                </span>
+            {% elif kpi.waspada %}
+                <span class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill border text-nowrap" style="background-color: #f1f5f9; font-size: 12px; font-weight: 500;">
+                    <span class="status-dot-error"></span>Intensitas Puncak
+                </span>
+            {% else %}
+                <span class="px-2 py-1 rounded-pill text-tebu-primary text-nowrap" style="background-color: rgba(16, 185, 129, 0.1); font-size: 12px; font-weight: 500;">
+                    Intensitas Aman
+                </span>
+            {% endif %}
+        </div>
+
+        <p class="text-tebu-secondary mb-0" style="font-size: 14px;">
+            {% if not kpi.ada_data %}
+                Belum ada sampel {{ judul }} yang terklasifikasi pada tahun {{ tahun|unlocalize }}.
+            {% elif kpi.waspada %}
+                Puncak serangan {{ jenis }} <em>{{ patogen }}</em> tercatat pada bulan {{ kpi.bulan }}, melewati ambang batas {{ kpi.ambang }}%.
+            {% else %}
+                Puncak infeksi {{ jenis }} <em>{{ patogen }}</em> tercatat pada bulan {{ kpi.bulan }}, masih di bawah ambang batas {{ kpi.ambang }}%.
+            {% endif %}
+        </p>
+    </div>
+</div>
