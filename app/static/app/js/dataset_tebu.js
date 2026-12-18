@@ -1,4 +1,4 @@
-/* Manajemen Dataset: pilih gambar -> hitung, tandai kartu, aktifkan tombol Hapus */
+/* Manajemen Dataset: pilih gambar -> hitung, tandai kartu, aktifkan tombol Hapus; jumlah per halaman */
 document.addEventListener('DOMContentLoaded', function () {
     var kotak = document.querySelectorAll('.dataset-check');
     var label = document.getElementById('jumlahDipilih');
@@ -18,6 +18,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (tombolHapus) tombolHapus.disabled = (n === 0);
         if (jumlahModal) jumlahModal.textContent = n;
     }
+
+    // ganti jumlah per halaman -> kirim form (otomatis kembali ke halaman 1)
+    var pilih = document.getElementById('pilihPerHalaman');
+    if (pilih) pilih.addEventListener('change', function () { pilih.form.submit(); });
 
     // form upload: cegah klik ganda & beri tanda sedang memproses (ZIP besar bisa makan waktu)
     document.querySelectorAll('form[data-cegah-ganda]').forEach(function (form) {

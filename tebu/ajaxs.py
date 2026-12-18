@@ -78,10 +78,9 @@ BATAS_UKURAN_MB = getattr(settings, 'DATASET_MAX_MB', 5)
 EKSTENSI_GAMBAR = ('.jpg', '.jpeg', '.png', '.webp')
 MAKS_FILE_UPLOAD = 50
 DATASET_PER_HALAMAN = 12
+PILIHAN_PER_HALAMAN = (10, 25, 50, 100)   # kelipatan 3 supaya baris grid penuh
 RIWAYAT_PER_HALAMAN = 10
 
-# "A-0023", "#A-0023", "Sampel #A-23", "23" -> nomor 23
-_POLA_KODE = re.compile(r'(?:sampel\s*)?#?(?:a\s*-?\s*)?(\d+)', re.I)
 # Batas upload ZIP (semua bisa diubah lewat settings.py)
 ZIP_MAX_MB = getattr(settings, 'DATASET_ZIP_MAX_MB', 200)               # ukuran file ZIP
 ZIP_MAX_TOTAL_MB = getattr(settings, 'DATASET_ZIP_MAX_TOTAL_MB', 1000)  # total isi setelah diekstrak
@@ -119,18 +118,33 @@ def konteks_dasar(request, title, menu=None):
 # ---------------------------------------------------------
 # MANAJEMEN DATASET
 # ---------------------------------------------------------
-def daftar_dataset(penyakit_id=None, halaman=None):
-    """Satu halaman gambar dataset (+ filter kelas) dan data pill filter."""
-    qs = Dataset.objects.select_related('penyakit', 'user')
+def per_halaman_valid(nilai):
+    """Jumlah baris per halaman: hanya 12 / 24 / 48 / 96 (default 12)."""
+    nilai = str(nilai or '')
+    return int(nilai) if nilai.isdigit() and int(nilai) in PILIHAN_PER_HALAMAN else DATASET_PER_HALAMAN
+
+
+def daftar_dataset(penyakit_id=None, halaman=None, per_halaman=None):
+    """Satu halaman gambar dataset (+ filter kelas), nomor halaman, dan data pill filter."""
+    per_halaman = per_halaman_valid(per_halaman)
+    qs = Dataset.objects.select_related('penyakit', 'user').order_by('-creation_date', '-pk')
     if penyakit_id:
         qs = qs.filter(penyakit_id=penyakit_id)
 
-    page = Paginator(qs, DATASET_PER_HALAMAN).get_page(halaman)
+    paginator = Paginator(qs, per_halaman)
+    page = paginator.get_page(halaman)
     for item in page:
         item.nama_file = os.path.basename(item.gambar.name)
+        try:
+            item.ukuran = item.gambar.size
+        except (OSError, ValueError):   # file fisik hilang
+            item.ukuran = None
 
     return {
         'page': page,
+        'rentang_halaman': list(paginator.get_elided_page_range(page.number, on_each_side=1, on_ends=1)),
+        'per_halaman': per_halaman,
+        'pilihan_per_halaman': PILIHAN_PER_HALAMAN,
         'filter_pills': Penyakit.objects.annotate(jumlah=Count('dataset')).order_by('nama_penyakit'),
         'total_semua': Dataset.objects.count(),
     }

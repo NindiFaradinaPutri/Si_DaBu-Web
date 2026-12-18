@@ -22,11 +22,13 @@ from testingcnn.ajaxs import *
 # ---------------------------------------------------------
 # MANAJEMEN DATASET
 # ---------------------------------------------------------
-def _url_dataset(penyakit=None, halaman=None):
-    """URL daftar dataset dengan filter/halaman (hanya angka yang diterima)."""
+def _url_dataset(penyakit=None, halaman=None, per_halaman=None):
+    """URL daftar dataset dengan filter/halaman/per-halaman (hanya angka yang diterima)."""
     params = {}
     if str(penyakit or '').isdigit():
         params['penyakit'] = penyakit
+    if str(per_halaman or '').isdigit():
+        params['per_page'] = per_halaman
     if str(halaman or '').isdigit():
         params['page'] = halaman
     url = reverse('dataset_list')
@@ -40,7 +42,7 @@ def dataset_list(request):
     penyakit_id = int(penyakit_id) if penyakit_id.isdigit() else None
 
     context = konteks_dasar(request, 'Manajemen Dataset', ['Manajemen Dataset'])
-    context.update(daftar_dataset(penyakit_id, request.GET.get('page')))
+    context.update(daftar_dataset(penyakit_id, request.GET.get('page'), request.GET.get('per_page')))
     context.update({
         'penyakit_aktif': penyakit_id,
         'batas_mb': BATAS_UKURAN_MB,
@@ -126,7 +128,9 @@ def dataset_delete(request):
     else:
         messages.warning(request, 'Tidak ada gambar yang dipilih.')
 
-    return redirect(_url_dataset(request.POST.get('f_penyakit'), request.POST.get('f_page')))
+    return redirect(_url_dataset(request.POST.get('f_penyakit'), request.POST.get('f_page'),
+                                 request.POST.get('f_per')))
+
 
 def _halaman_pengendalian(request, form, edit_obj=None):
     context = konteks_dasar(request, 'Manajemen Pengendalian', ['Manajemen Pengendalian'])
