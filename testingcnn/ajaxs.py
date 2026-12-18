@@ -10,7 +10,7 @@ from django import forms
 from django.conf import settings
 from PIL import Image
 
-from .models import Penyakit
+from .models import Penyakit, RiwayatKlasifikasi
 
 UJI_CNN_MAX_MB = getattr(settings, 'UJI_CNN_MAX_MB', 8)
 
@@ -25,6 +25,11 @@ class UjiCnnForm(forms.Form):
         if berkas.size > UJI_CNN_MAX_MB * 1024 * 1024:
             raise forms.ValidationError(f'Ukuran foto maksimal {UJI_CNN_MAX_MB} MB.')
         return berkas
+
+    simpan = forms.BooleanField(required=False)
+    lokasi = forms.CharField(required=False, max_length=150)
+    latitude = forms.FloatField(required=False, min_value=-90, max_value=90)
+    longitude = forms.FloatField(required=False, min_value=-180, max_value=180)
 
 
 def info_model():
@@ -47,9 +52,10 @@ def _pratinjau(berkas, sisi=640):
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
-def jalankan_uji_cnn(berkas):
+def jalankan_uji_cnn(berkas, simpan_oleh=None, lokasi='', latitude=None, longitude=None):
     """
     Jalankan CNN pada satu foto. Return (hasil, error_teks).
+    simpan_oleh: user -> hasil juga disimpan ke RiwayatKlasifikasi (tampil di dashboard & riwayat).
     hasil: dict siap tampil, error_teks: pesan ramah bila model gagal dimuat/dijalankan.
     """
     try:
@@ -58,12 +64,27 @@ def jalankan_uji_cnn(berkas):
         pratinjau = _pratinjau(berkas)
     except FileNotFoundError:
         return None, 'File model CNN (sugarcane.tflite / model_info.json) tidak ditemukan di folder model_cnn.'
+    except ModuleNotFoundError as e:
+        if (e.name or '').endswith('.cnn'):
+            return None, (f'File cnn.py tidak ditemukan ({e.name}). Salin cnn.py dan folder model_cnn/ '
+                          'ke folder app yang sama dengan ajaxs.py.')
+        return None, (f'Library model gagal dimuat: {e.__class__.__name__}: {e}. '
+                      'Pasang di virtualenv yang dipakai runserver, lalu restart.')
     except ImportError as e:
         # tampilkan penyebab asli (paket hilang, DLL Windows gagal, numpy/pandas bentrok, dll.)
         return None, (f'Library model gagal dimuat: {e.__class__.__name__}: {e}. '
                       'Pasang di virtualenv yang dipakai runserver, lalu restart.')
     except Exception as e:  # model rusak, gambar tak terbaca, dll.
         return None, f'Model gagal memproses foto ini ({e.__class__.__name__}).'
+
+    riwayat = None
+    if simpan_oleh is not None:
+        try:
+            riwayat = RiwayatKlasifikasi.objects.simpan_prediksi(
+                user=simpan_oleh, gambar=berkas, probabilitas=probabilitas, threshold=threshold,
+                latitude=latitude, longitude=longitude, lokasi=(lokasi or '').strip())
+        except Exception as e:
+            return None, f'Prediksi berhasil, tetapi gagal menyimpan ke riwayat ({e.__class__.__name__}).'
 
     nama = {p.kode_label.lower(): p.nama_penyakit for p in Penyakit.objects.all()}
     urut = sorted(probabilitas.items(), key=lambda x: -x[1])
@@ -89,5 +110,6 @@ def jalankan_uji_cnn(berkas):
         'threshold_persen': round(threshold * 100, 2),
         'ukuran_asli': f'{berkas.image.width}×{berkas.image.height}' if hasattr(berkas, 'image') else '',
         'nama_berkas': berkas.name,
+        'riwayat_id': riwayat.pk if riwayat else None,
     }
     return hasil, ''

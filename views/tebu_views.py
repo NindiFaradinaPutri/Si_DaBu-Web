@@ -251,7 +251,11 @@ def uji_cnn(request):
     if request.method == 'POST':
         form = UjiCnnForm(request.POST, request.FILES)
         if form.is_valid():
-            context['hasil'], context['error_model'] = jalankan_uji_cnn(form.cleaned_data['gambar'])
+            cd = form.cleaned_data
+            context['hasil'], context['error_model'] = jalankan_uji_cnn(
+                cd['gambar'],
+                simpan_oleh=request.user if cd['simpan'] else None,
+                lokasi=cd['lokasi'], latitude=cd['latitude'], longitude=cd['longitude'])
         else:
             context['error_form'] = form.errors.get('gambar', ['Foto tidak valid.'])[0]
 

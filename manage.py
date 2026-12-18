@@ -6,6 +6,13 @@ Command-line utility for administrative tasks.
 # https://docs.djangoproject.com/en/2.1/ref/django-admin/
 """
 
+
+try:
+    import tensorflow  # noqa: F401
+except Exception:
+    pass
+
+"""Django's command-line utility for administrative tasks."""
 import os
 import sys
 
